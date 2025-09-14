@@ -1,0 +1,62 @@
+@base_url = http://localhost:3000
+@buyer_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiZW1haWwiOiJwYXZhbl9uZXdAZXhhbXBsZS5jb20iLCJyb2xlIjoiYnV5ZXIiLCJpYXQiOjE3NTc3NDI2MDcsImV4cCI6MTc1ODM0NzQwN30.CcRcLKLZmEh2JPzBeVwNd_nQTbvdmUtaJE5SCJ_6iKs
+@seller_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiZW1haWwiOiJzZWxsZXJfbmV3QGV4YW1wbGUuY29tIiwicm9sZSI6InNlbGxlciIsImlhdCI6MTc1Nzc0MjYzNiwiZXhwIjoxNzU4MzQ3NDM2fQ.YcBAHU480KKoRiso3HaBGx2BiUVwer2o6-_5OAwZ9fc
+
+### 1️⃣ Health Check
+GET {{base_url}}/api/health
+
+###
+
+### 2️⃣ Get Buyer Profile
+GET {{base_url}}/api/auth/profile
+Authorization: Bearer {{buyer_token}}
+
+###
+
+### 3️⃣ Get Seller Profile
+GET {{base_url}}/api/auth/profile
+Authorization: Bearer {{seller_token}}
+
+###
+
+### 4️⃣ Add Book (Seller Only)
+POST {{base_url}}/api/books
+Authorization: Bearer {{seller_token}}
+Content-Type: application/json
+
+{
+  "title": "My First Book",
+  "description": "Testing seller flow",
+  "price": 200,
+  "stock": 15
+}
+
+###
+
+### 5️⃣ Get All Books (Public)
+GET {{base_url}}/api/books
+
+###
+
+### 6️⃣ Buyer Adds to Cart
+POST {{base_url}}/api/cart
+Authorization: Bearer {{buyer_token}}
+Content-Type: application/json
+
+{
+  "book_id": 1,
+  "quantity": 2
+}
+
+
+###
+
+### 7️⃣ Buyer Places Order
+POST {{base_url}}/api/orders
+Authorization: Bearer {{buyer_token}}
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "quantity": 2
+}
